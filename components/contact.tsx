@@ -1,150 +1,53 @@
 "use client"
 
 import type React from "react"
+import { profile } from "@/lib/content"
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
+const field =
+  "mt-2 w-full rounded-xl border-2 border-white/50 bg-transparent px-4 py-3 text-white focus:border-ember focus:outline-none"
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  })
-  const [submitted, setSubmitted] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
+  // There is no mail backend, so hand the message to the visitor's email app
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    // Handle form submission here
-    setSubmitted(true)
-    setTimeout(() => {
-      setFormData({ name: "", email: "", message: "" })
-      setSubmitted(false)
-    }, 3000)
+    const data = new FormData(e.currentTarget)
+    const subject = encodeURIComponent(`Portfolio message from ${data.get("name")}`)
+    const body = encodeURIComponent(String(data.get("message")))
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
   }
+
+  const link = "inline-flex min-h-11 items-center break-all text-base sm:text-lg font-semibold underline decoration-2 underline-offset-4 hover:decoration-4"
 
   return (
-    <section
-      id="contact"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-background via-pink-950/5 to-background relative overflow-hidden"
-    >
-      {/* Floating gradient orbs */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 left-1/4 w-72 h-72 bg-pink-500/20 rounded-full blur-3xl animate-float" />
-        <div
-          className="absolute bottom-20 right-1/4 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "1s" }}
-        />
-      </div>
-
-      <div className="max-w-2xl mx-auto relative z-10">
-        <div className={`mb-12 animate-slide-up ${isVisible ? "opacity-100" : "opacity-0"}`}>
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4 text-center">Get In Touch</h2>
-          <p className="text-lg text-foreground/70 text-center">
-            Have a project in mind? Let's collaborate and build something amazing together.
+    <section id="contact" className="py-24 sm:py-32 relative isolate overflow-hidden">
+      <div className="hero-glow -z-10" aria-hidden="true" />
+      <div className="shell grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div>
+          <h2 className="text-[clamp(2.75rem,6vw,4.75rem)] leading-[1.05] tracking-[-0.04em]">Let&apos;s build something</h2>
+          <p className="mt-6 max-w-md text-lg">
+            Have a project or a role in mind? Email, call or message me on LinkedIn.
           </p>
+          <ul className="mt-6">
+            <li><a href={`mailto:${profile.email}`} className={link}>{profile.email}</a></li>
+            <li><a href={profile.phoneHref} className={link}>{profile.phone}</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a></li>
+          </ul>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className={`space-y-6 glass-effect p-8 rounded-xl animate-slide-up ${isVisible ? "opacity-100" : "opacity-0"}`}
-          style={{ animationDelay: "0.1s" }}
-        >
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg bg-background/50 border border-primary/30 text-foreground placeholder-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
-              placeholder="Your name"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg bg-background/50 border border-primary/30 text-foreground placeholder-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
-              placeholder="your@email.com"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              rows={5}
-              className="w-full px-4 py-3 rounded-lg bg-background/50 border border-primary/30 text-foreground placeholder-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 resize-none"
-              placeholder="Tell me about your project..."
-            />
-          </div>
-
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 hover:shadow-lg hover:shadow-pink-500/50 transition-all duration-300 text-white"
-          >
-            {submitted ? "Message Sent!" : "Send Message"}
-          </Button>
+        <form onSubmit={handleSubmit} className="space-y-5 self-start rounded-2xl border border-white/20 bg-[#111111] p-6 text-white sm:p-10">
+          <label className="block font-semibold">
+            Your name
+            <input name="name" required autoComplete="name" className={field} />
+          </label>
+          <label className="block font-semibold">
+            Message
+            <textarea name="message" required rows={5} className={field} />
+          </label>
+          <button type="submit" className="btn btn-solid">
+            Open in email app
+          </button>
+          <p className="text-sm font-medium text-white">Your email app opens with this message ready to send.</p>
         </form>
-
-        <div
-          className={`mt-12 pt-12 border-t border-border animate-slide-up ${isVisible ? "opacity-100" : "opacity-0"}`}
-          style={{ animationDelay: "0.2s" }}
-        >
-          <p className="text-center text-foreground/60 mb-6">Or reach out directly:</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-6 text-center">
-            <a
-              href="mailto:muhammad.afzal.110190@gmail.com"
-              className="text-primary hover:underline font-medium transition-all duration-300 hover:text-cyan-400"
-            >
-              muhammad.afzal.110190@gmail.com
-            </a>
-            <a
-              href="tel:+92457066680"
-              className="text-primary hover:underline font-medium transition-all duration-300 hover:text-cyan-400"
-            >
-              +92 345 706 6680
-            </a>
-            <a
-              href="https://www.linkedin.com/in/muhammad-afzal-754966261/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline font-medium transition-all duration-300 hover:text-cyan-400"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   )

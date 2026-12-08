@@ -1,38 +1,27 @@
-import type React from "react";
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import "./globals.css";
-import FloatingParticles from "@/components/floating-particles";
-import ParallaxWrapper from "@/components/provider/parallax-provider";
+import type React from "react"
+import type { Metadata } from "next"
+import { JetBrains_Mono, Poppins } from "next/font/google"
+import "./globals.css"
+import { profile } from "@/lib/content"
 
-const _poppins = Poppins({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+})
+
+const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" })
 
 export const metadata: Metadata = {
-  title: "Muhammad Afzal - Full Stack Engineer",
-  description:
-    "Full-stack software engineer specializing in React, Next.js, and Node.js. Building scalable web applications and payment systems.",
-  generator: "v0.app",
-  icons: {
-    icon: "./icone.png", // ✅ Add this line
-  },
-};
+  title: `${profile.name} - ${profile.title}`,
+  description: profile.summary,
+  icons: { icon: "/icone.png" },
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased ${_poppins.className}`}>
-        <ParallaxWrapper>
-          <FloatingParticles />
-          {children}
-        </ParallaxWrapper>
-      </body>
+    <html lang="en" className={`dark ${poppins.variable} ${code.variable}`} data-scroll-behavior="smooth">
+      <body className="font-sans antialiased">{children}</body>
     </html>
-  );
+  )
 }
